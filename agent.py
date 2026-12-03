@@ -1,6 +1,14 @@
 import json
 import os
 from datetime import datetime
+from dotenv import load_dotenv
+from google import genai
+
+load_dotenv()
+
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
 
 MEMORY_FILE = "member2_memory.json"
 
@@ -24,67 +32,34 @@ def save_memory(memory):
 
 
 # AI Agent response generation
+
 def generate_response(question):
 
-    question = question.lower().strip()
+    question = question.strip()
 
     if not question:
         return "Please enter a question."
 
-    # Greeting
-    if any(word in question for word in ["hello", "hi", "hey"]):
-        return "Hello! Welcome to CodeRush. How can I help you learn today?"
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=f"""
+            You are CodeRush, a friendly AI learning assistant.
 
-    # Python questions
-    elif "python" in question:
-        return (
-            "Python is a popular programming language. "
-            "It is used in AI, web development, automation "
-            "and data science. Start by learning variables, "
-            "loops, functions and conditions."
+            Help students learn programming, Python, HTML,
+            artificial intelligence and other technical subjects.
+
+            Explain concepts in simple language with examples.
+            Be friendly, clear and beginner-friendly.
+
+            Student's question: {question}
+            """
         )
 
-    # HTML questions
-    elif "html" in question:
-        return (
-            "HTML stands for HyperText Markup Language. "
-            "It is used to create the structure of web pages."
-        )
+        return response.text
 
-    # AI questions
-    elif "artificial intelligence" in question or "what is ai" in question:
-        return (
-            "Artificial Intelligence (AI) allows computers "
-            "to perform tasks that normally require human intelligence."
-        )
-
-    # Study assistance
-    elif "study" in question or "learn" in question:
-        return (
-            "Here is a study tip: Set a small daily goal, "
-            "practice regularly and revise what you have learned."
-        )
-
-    # Assessment
-    elif "assessment" in question or "test" in question:
-        return (
-            "You can improve your assessment performance by "
-            "practicing questions and reviewing your mistakes."
-        )
-
-    # Motivation
-    elif "motivate" in question or "motivation" in question:
-        return (
-            "Keep going! Every expert was once a beginner. "
-            "Practice every day and believe in yourself."
-        )
-
-    else:
-        return (
-            "I am your CodeRush learning assistant. "
-            "I can help with Python, HTML, AI, studying "
-            "and assessment preparation. Please ask me a related question."
-        )
+    except Exception as e:
+        return f"Gemini API Error: {e}"
 
 
 # Main agent function

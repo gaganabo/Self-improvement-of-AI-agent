@@ -1,10 +1,9 @@
 
-import os
-import json
 import streamlit as st
-from openai import OpenAI
-
-# ---------------- PAGE CONFIG ----------------
+import json
+import os
+from google import genai
+from google.genai import types
 
 st.set_page_config(
     page_title="My AI ChatGPT",
@@ -12,29 +11,23 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🤖 My AI ChatGPT")
-st.caption("Your personal AI assistant")
+MEMORY_FILE = "agent_memory.json"
+MODEL = "gemini-3.8-flash"
 
-# ---------------- MEMORY ----------------
-
-MEMORY_FILE = "chat_memory.json"
-
-
+# Load saved memory
 def load_memory():
-    try:
-        with open(MEMORY_FILE, "r", encoding="utf-8") as file:
-            data = json.load(file)
-            return data if isinstance(data, list) else []
-    except (FileNotFoundError, json.JSONDecodeError):
-        return []
+    if os.path.exists(MEMORY_FILE):
+        try:
+            with open(MEMORY_FILE, "r") as f:
+                return json.load(f)
+        except:
+            return []
+    return []
 
-
+# Save memory
 def save_memory(memory):
-    with open(MEMORY_FILE, "w", encoding="utf-8") as file:
-        json.dump(memory, file, indent=4, ensure_ascii=False)
-
-
-# ---------------- SESSION STATE ----------------
+    with open(MEMORY_FILE, "w") as f:
+        json.dump(memory, f, indent=4)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -42,83 +35,51 @@ if "messages" not in st.session_state:
 if "memory" not in st.session_state:
     st.session_state.memory = load_memory()
 
-# ---------------- SIDEBAR ----------------
+# Sidebar
+st.sidebar.title("⚙️ Settings")
 
-with st.sidebar:
-    st.header("⚙️ Settings")
+api_key = st.sidebar.text_input(
+    "Gemini API Key",
+    type="password",
+    help="Get your key from Google AI Studio"
+)
 
-    api_key = st.text_input(
-        "OpenAI API Key",
-        type="password",
-        help="Enter your OpenAI API key."
-    )
+st.sidebar.caption("AI Model: Gemini")
 
-    model = st.selectbox(
-        "Choose AI model",
-        ["gpt-5.5", "gpt-5.4", "gpt-4.1-mini"]
-    )
+if st.sidebar.button("🗑️ Clear Chat"):
+    st.session_state.messages = []
+    st.rerun()
 
-    if st.button("🗑️ Clear Chat", use_container_width=True):
-        st.session_state.messages = []
-        st.rerun()
+if st.sidebar.button("🧠 Clear Memory"):
+    st.session_state.memory = []
+    save_memory([])
+    st.rerun()
 
-    if st.button("🧠 Clear Memory", use_container_width=True):
-        st.session_state.memory = []
-        save_memory([])
-        st.success("Memory cleared!")
+st.sidebar.divider()
 
-    st.divider()
-    st.subheader("🧠 Saved Memory")
-
-    if st.session_state.memory:
-        for item in st.session_state.memory:
-            st.write("• " + item)
-    else:
-        st.caption("No memories saved yet.")
-
-# ---------------- API CLIENT ----------------
-
-api_key = api_key.strip() if api_key else os.getenv("OPENAI_API_KEY", "")
-
-client = None
-
-if api_key:
-    client = OpenAI(api_key=api_key)
-
-# ---------------- SYSTEM INSTRUCTIONS ----------------
-
-instructions = """
-You are a helpful, intelligent AI assistant similar to ChatGPT.
-
-Your behavior:
-- Give accurate and useful answers.
-- Explain difficult topics simply.
-- Help with Python, coding and debugging.
-- Write emails, documents and summaries.
-- Be friendly and respectful.
-- Use clear formatting.
-- If you do not know something, say so.
-"""
+st.sidebar.subheader("🧠 Saved Memory")
 
 if st.session_state.memory:
-    instructions += "\n\nFacts the user asked you to remember:\n"
-    instructions += "\n".join(
-        "- " + item for item in st.session_state.memory
-    )
+    for memory in st.session_state.memory:
+        st.sidebar.write("• " + memory)
+else:
+    st.sidebar.caption("No memories saved yet.")
 
-# ---------------- DISPLAY CHAT HISTORY ----------------
+# Main page
+st.title("🤖 My AI ChatGPT")
+st.caption("Your personal AI assistant")
 
+# Display chat history
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-# ---------------- CHAT INPUT ----------------
-
+# Chat input
 prompt = st.chat_input("Message your AI assistant...")
 
 if prompt:
 
-    # Display user message
+    # Show user message
     st.session_state.messages.append({
         "role": "user",
         "content": prompt
@@ -127,76 +88,69 @@ if prompt:
     with st.chat_message("user"):
         st.markdown(prompt)
 
-    # Remember information
+    # Save memory if requested
     if prompt.lower().startswith("remember that "):
-
         fact = prompt[len("remember that "):].strip()
 
-        if fact:
+        if fact and fact not in st.session_state.memory:
             st.session_state.memory.append(fact)
             save_memory(st.session_state.memory)
 
-            answer = "🧠 I have saved that information for future conversations."
+    # Generate AI response
+    with st.chat_message("assistant"):
 
-            st.session_state.messages.append({
-                "role": "assistant",
-                "content": answer
-            })
-
-            with st.chat_message("assistant"):
-                st.markdown(answer)
-
-    # Forget memory
-    elif prompt.lower().strip() == "forget everything":
-
-        st.session_state.memory = []
-        save_memory([])
-
-        answer = "I have cleared the saved memory."
-
-        st.session_state.messages.append({
-            "role": "assistant",
-            "content": answer
-        })
-
-        with st.chat_message("assistant"):
-            st.markdown(answer)
-
-    # Normal AI response
-    else:
-
-        if not client:
-            answer = (
-                "⚠️ Please enter your OpenAI API key in the sidebar "
-                "to start chatting."
+        if not api_key:
+            st.warning(
+                "Please enter your Gemini API key in the sidebar."
             )
 
-            with st.chat_message("assistant"):
-                st.warning(answer)
-
         else:
-            with st.chat_message("assistant"):
-                with st.spinner("Thinking..."):
+            try:
+                client = genai.Client(api_key=api_key)
 
-                    try:
-                        response = client.responses.create(
-                            model=model,
-                            instructions=instructions,
-                            input=st.session_state.messages[-20:]
+                system_prompt = (
+                    "You are a helpful personal AI assistant. "
+                    "Answer clearly and naturally. "
+                    "Remember these user facts when relevant: "
+                    + json.dumps(st.session_state.memory)
+                )
+
+                history = []
+
+                for msg in st.session_state.messages:
+                    history.append(
+                        types.Content(
+                            role=msg["role"],
+                            parts=[
+                                types.Part.from_text(
+                                    text=msg["content"]
+                                )
+                            ]
                         )
+                    )
 
-                        answer = response.output_text
+                response = client.models.generate_content(
+                    model=MODEL,
+                    contents=history,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_prompt,
+                        temperature=0.7
+                    )
+                )
 
-                        if not answer:
-                            answer = "I couldn't generate a text response."
+                answer = response.text
 
-                        st.markdown(answer)
+                if not answer:
+                    answer = "Sorry, I could not generate a response."
 
-                    except Exception as error:
-                        answer = f"⚠️ API Error: {str(error)}"
-                        st.error(answer)
+                st.markdown(answer)
 
-        st.session_state.messages.append({
-            "role": "assistant",
-            "content": answer
-        })
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": answer
+                })
+
+                client.close()
+
+            except Exception as e:
+                st.error(f"AI Error: {e}")
