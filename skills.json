@@ -1,0 +1,12 @@
+{
+    "Student1": {
+        "Python Programming": {
+            "level": "Beginner",
+            "status": "Active"
+        },
+        "Problem Solving": {
+            "level": "Intermediate",
+            "status": "Active"
+        }
+    }
+}

@@ -1,0 +1,49 @@
+{
+    "history": [
+        {
+            "question": "hello",
+            "answer": "Hello! Welcome to CodeRush. How can I help you learn today?",
+            "time": "2026-12-03T17:02:50.127620"
+        },
+        {
+            "question": "what is python",
+            "answer": "Python is a popular programming language. It is used in AI, web development, automation and data science. Start by learning variables, loops, functions and conditions.",
+            "time": "2026-12-03T17:03:04.665895"
+        },
+        {
+            "question": "hello",
+            "answer": "Hello! Welcome to CodeRush. How can I help you learn today?",
+            "time": "2026-12-03T17:22:24.817674"
+        },
+        {
+            "question": "what is ai",
+            "answer": "Artificial Intelligence (AI) allows computers to perform tasks that normally require human intelligence.",
+            "time": "2026-12-03T17:22:33.366170"
+        },
+        {
+            "question": "what is python?explain with example.",
+            "answer": "Gemini API Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+            "time": "2026-12-03T20:08:29.061533"
+        },
+        {
+            "question": "py agent.py",
+            "answer": "Gemini API Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+            "time": "2026-12-03T20:11:01.828214"
+        },
+        {
+            "question": "What is Python? Explain with an example.",
+            "answer": "Gemini API Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
+            "time": "2026-12-03T20:11:15.984719"
+        },
+        {
+            "question": "what is python",
+            "answer": "Hey there! I'm **CodeRush**, your friendly AI learning assistant, and I am so excited to help you on your coding journey! \ud83d\ude80\n\nLet's talk about **Python**. \n\nImagine you want to give instructions to a computer, but computers only understand complicated \"machine language\" made of 1s and 0s. That's where **Python** comes in!\n\nPython is a **programming language**. Think of it as a special language that humans can easily read and write, but computers can also understand. It acts like a bridge between you and the computer.\n\nHere is why Python is so awesome, especially for beginners:\n1. **It looks like English:** Unlike other computer languages that look like secret codes, Python is designed to be super easy to read. \n2. **It's everywhere:** Python is used to build websites, create video games, analyze data, and even power Artificial Intelligence (AI)!\n3. **It's beginner-friendly:** You can do a lot of cool things with just a few lines of code.\n\n### A Quick Example!\n\nImagine you want the computer to say hello to the world. In Python, the code looks like this:\n\n```python\nprint(\"Hello, World!\")\n```\n\nIf you run that code, the computer simply displays:\n`Hello, World!`\n\nPretty cool, right? \n\nAre you ready to write your very first line of Python code together, or is there something specific you'd like to build? Just let me know! \ud83d\udcbb\u2728",
+            "time": "2026-12-03T20:13:35.267048"
+        },
+        {
+            "question": "what is python",
+            "answer": "Hey there! I'm CodeRush, your friendly AI learning assistant, and I'm super excited to help you on your tech journey! \ud83d\ude80\n\nThat is a fantastic first question. Let's talk about **Python**! \n\n---\n\n### What is Python? \ud83e\udd14\n\nImagine you want to tell a computer to do something, but computers don't speak English, Spanish, or Hindi. They only understand 1s and 0s (which sounds super confusing!). \n\n**Python is a programming language** that acts like a bridge between human language and computer language. It lets you write instructions for a computer using simple, easy-to-read English words.\n\nThink of it like a recipe: you write down step-by-step instructions for the computer, and it follows them to bake a digital \"cake\"!\n\n---\n\n### Why is Python so cool? \ud83c\udf1f\n\n1. **It\u2019s super beginner-friendly:** Python was designed to look clean and uncluttered. It reads a lot like regular English.\n2. **It\u2019s powerful:** Don't let the simplicity fool you! Even though Python is easy to learn, it is used by giant companies like Google, Netflix, and NASA to build websites, create video games, and even do Artificial Intelligence (AI)!\n3. **Big community:** Millions of people use Python. If you ever get stuck, there are tons of friendly people online ready to help.\n\n---\n\n### Show me an example! \ud83d\udcbb\n\nHere is what a tiny Python program looks like. If you tell Python to say hello to the world, your code looks like this:\n\n```python\nprint(\"Hello, World!\")\n```\n\n**What happens when you run it?** \nThe computer simply prints out:\n`Hello, World!`\n\nThat\u2019s it! You just wrote your very first computer program! \ud83c\udf89\n\n---\n\n### Ready to dive in? \ud83c\udfca\u200d\u2642\ufe0f\n\nAre you excited to try writing some Python code together? Just let me know when you're ready, and we can take your very first steps! What would you like to know next?",
+            "time": "2026-12-03T20:14:33.185014"
+        }
+    ]
+}
